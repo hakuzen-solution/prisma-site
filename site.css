@@ -177,3 +177,32 @@ footer .wrap span:first-child { font-family: "Michroma", var(--font-display); le
 /* Botão do topo: nunca quebra em duas linhas nem cobre o logo no celular */
 .nav .btn { white-space: nowrap; }
 @media (max-width: 480px) { .nav .btn { padding: .65rem 1.05rem; font-size: .88rem; } .nav .btn .arr { display: none; } .nav .wrap { gap: .75rem; } }
+
+/* demonstração: agendamento pelo WhatsApp (vídeo dentro de um celular) */
+.demo { position: relative; padding-block: var(--section-y); isolation: isolate; overflow: hidden; }
+.demo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(34rem 26rem at 78% 50%, rgba(139, 61, 255, .22), transparent 70%), radial-gradient(26rem 20rem at 92% 12%, rgba(34, 211, 238, .12), transparent 70%); }
+.demo-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
+.demo-text .lead { margin-top: 1.5rem; }
+.demo-list { list-style: none; padding: 0; margin: 2rem 0 2.25rem; display: grid; gap: .85rem; }
+.demo-list li { position: relative; padding-left: 1.75rem; color: var(--text-soft); line-height: 1.5; }
+.demo-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(168, 85, 247, .6); }
+.demo-phone { margin: 0; display: grid; justify-items: center; gap: 1rem; }
+.demo-phone figcaption { font-size: .82rem; color: var(--text-soft); text-align: center; }
+.phone { position: relative; width: min(100%, 300px); aspect-ratio: 540 / 784; padding: 10px; border-radius: 34px;
+  background: linear-gradient(#16161f, #0b0b11) padding-box, var(--grad) border-box; border: 1.5px solid transparent;
+  box-shadow: 0 30px 80px rgba(139, 61, 255, .30), 0 0 0 1px rgba(255, 255, 255, .04) inset; }
+.phone-video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; background: #0b141a; }
+.phone-play { position: absolute; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; display: grid; place-items: center;
+  transition: background-color .25s var(--ease), transform .15s var(--ease); }
+.phone-play:hover { background: rgba(139, 61, 255, .7); }
+.phone-play:active { transform: scale(.94); }
+.phone-play:focus-visible { outline: 2px solid var(--purple-hi); outline-offset: 3px; }
+/* ícone: duas barras (pausar) ou triângulo (tocar) */
+.phone-play span { width: 14px; height: 16px; border-left: 4px solid #fff; border-right: 4px solid #fff; box-sizing: border-box; }
+.phone-play.is-paused span { width: 0; height: 0; border: 0; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+@media (max-width: 860px) {
+  .demo-grid { grid-template-columns: 1fr; }
+  .phone { width: min(100%, 270px); }
+}
